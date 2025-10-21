@@ -6,6 +6,7 @@ import { until } from '@vueuse/core'
 
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
+import { shouldPersistState } from '~/utils/persistence'
 import * as schema from '../../db/schema'
 import migration1 from '../../drizzle/0000_yummy_morg.sql?raw'
 
@@ -51,7 +52,7 @@ export const useDatabaseStore = defineStore('database', () => {
     await db().execute('CHECKPOINT;')
   }
 
-  async function initialize(inMemory = false) {
+  async function initialize(inMemory = !shouldPersistState()) {
     if (_db.value) {
       logger.warn('Database connection already initialized')
       return

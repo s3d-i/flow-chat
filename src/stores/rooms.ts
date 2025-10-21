@@ -1,5 +1,4 @@
 import type { Room } from '~/types/rooms'
-import { useLocalStorage } from '@vueuse/core'
 import {
   formatDistanceToNow,
   isThisWeek,
@@ -11,13 +10,14 @@ import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useRoomModel } from '~/models/rooms'
+import { usePersistentStorage } from '~/utils/persistence'
 import { useMessagesStore } from './messages'
 
 export const useRoomsStore = defineStore('rooms', () => {
   const route = useRoute()
   const roomModel = useRoomModel()
   const rooms = ref<Room[]>([])
-  const currentRoomId = useLocalStorage<string | undefined>('flow-chat-current-room', undefined)
+  const currentRoomId = usePersistentStorage<string | undefined>('flow-chat-current-room', undefined)
   const currentRoomIdFromRoute = (route.params as { id: string }).id
   watch(() => currentRoomIdFromRoute, (newId) => {
     if (newId) {

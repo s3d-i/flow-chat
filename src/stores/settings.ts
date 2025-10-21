@@ -1,24 +1,24 @@
 import type { Model } from 'xsai'
 import type { ModelInfo, Provider } from '~/types/settings'
-import { useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { listModels } from 'xsai'
+import { usePersistentStorage } from '~/utils/persistence'
 
 export const useSettingsStore = defineStore('settings', () => {
-  const imageGeneration = useLocalStorage('settings/imageGeneration', {
+  const imageGeneration = usePersistentStorage('settings/imageGeneration', {
     apiKey: '',
     baseURL: '',
     model: '',
   })
 
-  const configuredTextProviders = useLocalStorage<Provider[]>('settings/configuredTextProviders', [])
-  const configuredImageProviders = useLocalStorage<Provider[]>('settings/configuredImageProviders', [])
-  const defaultTextModel = useLocalStorage<ModelInfo>('settings/defaultTextModel', {
+  const configuredTextProviders = usePersistentStorage<Provider[]>('settings/configuredTextProviders', [])
+  const configuredImageProviders = usePersistentStorage<Provider[]>('settings/configuredImageProviders', [])
+  const defaultTextModel = usePersistentStorage<ModelInfo>('settings/defaultTextModel', {
     provider: '',
     model: '',
   }) // TODO: auto detect capabilities when selecting model
-  const defaultImageModel = useLocalStorage<ModelInfo>('settings/defaultImageModel', {
+  const defaultImageModel = usePersistentStorage<ModelInfo>('settings/defaultImageModel', {
     provider: '',
     model: '',
   })
@@ -27,7 +27,7 @@ export const useSettingsStore = defineStore('settings', () => {
     return configuredTextProviders.value.find(p => p.name === defaultTextModel.value.provider)
   })
 
-  const defaultTemplateId = useLocalStorage('settings/defaultTemplateId', '')
+  const defaultTemplateId = usePersistentStorage('settings/defaultTemplateId', '')
   const models = ref<Model[]>([])
   const isLoadingModels = ref(false)
 
