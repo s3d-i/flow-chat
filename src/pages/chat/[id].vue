@@ -511,7 +511,6 @@ onMounted(async () => {
     :messages="currentBranch.messages"
     @fork-message="handleFork"
     @abort-message="handleAbort"
-    @send-message="handleSendButton"
   />
   <div relative w-full max-w-screen-md flex rounded-lg bg-neutral-100 p-2 shadow-lg dark:bg-neutral-900>
     <Textarea
